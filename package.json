@@ -1,0 +1,28 @@
+{
+  "name": "se302-g08-sportreality",
+  "version": "1.0.0",
+  "description": "SE302 Software Testing group project",
+  "main": "index.js",
+  "scripts": {
+  "test": "playwright test --project=chromium",
+  "test:smoke": "playwright test --project=chromium --grep @smoke",
+  "test:smoke:firefox": "playwright test --project=firefox --grep @smoke",
+  "report": "playwright show-report"
+},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vedo2004/se302-g08-sportreality.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/vedo2004/se302-g08-sportreality/issues"
+  },
+  "homepage": "https://github.com/vedo2004/se302-g08-sportreality#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}

@@ -10,4 +10,11 @@ export class SearchResultsPage {
     this.foundCount = page.locator('.products-found-number');
     this.noResultsMessage = page.getByText('Za izabrane kriterijume nisu pronađeni proizvodi!');
   }
+
+  /** Brands of all products on the page */
+  async brands(): Promise<string[]> {
+    return this.products.evaluateAll((cards) =>
+      cards.map((card) => card.getAttribute('data-productbrand') ?? ''),
+    );
+  }
 }

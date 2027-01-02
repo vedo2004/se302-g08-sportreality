@@ -1,12 +1,14 @@
 import { test as base, expect } from '@playwright/test';
 import { HeaderComponent } from '../pages/HeaderComponent';
 import { SearchResultsPage } from '../pages/SearchResultsPage';
+import { ListingPage } from '../pages/ListingPage';
 
 // This file prepares page before each test
 
 type Fixtures = {
   header: HeaderComponent;
   searchResults: SearchResultsPage;
+  listingPage: ListingPage;
 };
 
 export const test = base.extend<Fixtures>({
@@ -17,9 +19,10 @@ export const test = base.extend<Fixtures>({
       await rejectCookies.click();
     });
 
-    const closePromo = page.locator('#onload_modal button.close');
-    await page.addLocatorHandler(closePromo, async () => {
-      await closePromo.click();
+        const promo = page.locator('#onload_modal');
+    await page.addLocatorHandler(promo, async () => {
+      // Click the dark area in the corner, outside the popup picture
+      await promo.click({ position: { x: 5, y: 5 } });
     });
 
     await use(page);
@@ -31,6 +34,10 @@ export const test = base.extend<Fixtures>({
 
   searchResults: async ({ page }, use) => {
     await use(new SearchResultsPage(page));
+  },
+
+  listingPage: async ({ page }, use) => {
+    await use(new ListingPage(page));
   },
 });
 
